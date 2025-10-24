@@ -33,6 +33,7 @@
       border: 1px solid rgba(15,95,168,0.06);
       display: flex;
       gap: 0;
+      animation: fadeIn 0.8s ease-out;
     }
     .left {
       flex: 1.25;
@@ -54,6 +55,7 @@
       display: flex;
       gap: 12px;
       align-items: center;
+      animation: slideInLeft 0.6s ease-out;
     }
     .logo .mark {
       width: 68px;
@@ -67,6 +69,7 @@
       font-weight: 700;
       font-size: 20px;
       box-shadow: 0 6px 18px rgba(15,95,168,0.18);
+      animation: pulse 2s infinite;
     }
     .company {
       font-size: 20px;
@@ -78,7 +81,10 @@
       margin-top: 6px;
       font-size: 13px;
     }
-    .person { margin-top: 18px; }
+    .person { 
+      margin-top: 18px;
+      animation: slideInLeft 0.8s ease-out;
+    }
     .person .name {
       font-weight: 700;
       color: #0b2236;
@@ -93,6 +99,7 @@
       gap: 18px;
       margin-top: 18px;
       flex-wrap: wrap;
+      animation: slideInLeft 1s ease-out;
     }
     .contact-item {
       display: flex;
@@ -103,6 +110,11 @@
       border-radius: 10px;
       font-size: 14px;
       color: #0b2236;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .contact-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(11,34,54,0.1);
     }
     .contact-item a {
       color: inherit;
@@ -113,12 +125,28 @@
       display: flex;
       gap: 12px;
       align-items: center;
+      animation: slideInLeft 1.2s ease-out;
     }
     .spring-svg {
       width: 120px;
       height: 80px;
     }
-    .cta { margin-top: 12px; }
+    .spring-path {
+      animation: spring 3s infinite ease-in-out;
+    }
+    .spring-path:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+    .spring-path:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+    .spring-path:nth-child(4) {
+      animation-delay: 0.6s;
+    }
+    .cta { 
+      margin-top: 12px;
+      animation: slideInLeft 1.4s ease-out;
+    }
     .btn {
       display: inline-block;
       padding: 10px 14px;
@@ -128,6 +156,11 @@
       text-decoration: none;
       font-weight: 600;
       font-size: 14px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(15,95,168,0.3);
     }
     .muted {
       color: var(--muted);
@@ -143,17 +176,63 @@
       justify-content: center;
       box-shadow: 0 6px 18px rgba(11,34,54,0.06);
       margin-bottom: 10px;
+      animation: float 3s ease-in-out infinite;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .qr:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(11,34,54,0.15);
+    }
+    .qr img {
+      width: 90%;
+      height: 90%;
+      object-fit: contain;
     }
     .foot {
       font-size: 12px;
       color: var(--muted);
       margin-top: 10px;
       text-align: center;
+      animation: fadeIn 1.6s ease-out;
     }
     @media (max-width: 720px) {
       .ecard { flex-direction: column; }
       .right { width: 100%; padding: 18px; }
       .left { padding: 20px; }
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    @keyframes spring {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
     }
   </style>
 </head>
@@ -190,10 +269,10 @@
               </linearGradient>
             </defs>
             <g fill="none" stroke="url(#g1)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M10 20 Q30 10 50 20 T90 20 T130 20 T170 20"/>
-              <path d="M10 40 Q30 30 50 40 T90 40 T130 40 T170 40"/>
-              <path d="M10 60 Q30 50 50 60 T90 60 T130 60 T170 60"/>
-              <path d="M10 80 Q30 70 50 80 T90 80 T130 80 T170 80"/>
+              <path class="spring-path" d="M10 20 Q30 10 50 20 T90 20 T130 20 T170 20"/>
+              <path class="spring-path" d="M10 40 Q30 30 50 40 T90 40 T130 40 T170 40"/>
+              <path class="spring-path" d="M10 60 Q30 50 50 60 T90 60 T130 60 T170 60"/>
+              <path class="spring-path" d="M10 80 Q30 70 50 80 T90 80 T130 80 T170 80"/>
             </g>
           </svg>
 
@@ -213,7 +292,14 @@
     </section>
 
     <aside class="right" aria-label="qr and extras">
-      <!-- You can add a QR code or extra info here later -->
+      <a href="https://punjabspringproduct.netlify.app" target="_blank" rel="noopener" class="qr-link">
+        <div class="qr">
+          <img src="https://i.postimg.cc/tJ6gPBgN/punjab-spring-product-qrcode.png" alt="QR Code for Punjab Spring Products">
+        </div>
+      </a>
+      <div style="color: white; text-align: center; font-size: 14px; margin-top: 10px;">
+        Scan for more info
+      </div>
     </aside>
   </article>
 </body>
